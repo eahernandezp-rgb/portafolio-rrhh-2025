@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Portafolio Final – Gestión del Talento Humano</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'base' });</script>
+
+<style>
+  :root {
+    --sidebar-width: 280px;
+    --primary-color: #1e2a38;
+    --hover-color: #32445a;
+    --bg-color: #f4f6f9;
+    --accent-color: #3498db;
+    --text-color: #333;
+    --white: #ffffff;
+  }
+
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    min-height: 100vh;
+  }
+
+  /* --- SIDEBAR --- */
+  #sidebar {
+    width: var(--sidebar-width);
+    background: var(--primary-color);
+    color: var(--white);
+    height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    box-sizing: border-box;
+    transition: transform 0.3s ease;
+    z-index: 1000;
+    overflow-y: auto;
+    box-shadow: 4px 0 10px rgba(0,0,0,0.1);
+  }
+
+  #sidebar h2 {
+    margin-top: 0;
+    font-size: 1.3rem;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding-bottom: 15px;
+    color: var(--accent-color);
+  }
+
+  #sidebar ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  #sidebar li {
+    padding: 12px 10px;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: background 0.2s;
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.95rem;
+  }
+
+  #sidebar li:hover {
+    background: var(--hover-color);
+    transform: translateX(5px);
+    border-left: 4px solid var(--accent-color);
+  }
+
+  /* --- MAIN CONTENT --- */
+  #main {
+    margin-left: var(--sidebar-width);
+    width: calc(100% - var(--sidebar-width));
+    padding: 0;
+    transition: margin-left 0.3s ease, width 0.3s ease;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* --- HEADER / NAVBAR --- */
+  header {
+    background: var(--white);
+    color: var(--primary-color);
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 900;
+  }
+
+  .header-title h1 {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 600;
+  }
+
+  #burgerBtn {
+    display: none;
+    background: transparent;
+    color: var(--primary-color);
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    margin-right: 15px;
+  }
+
+  .btn-primary {
+    background: var(--primary-color);
+    color: var(--white);
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+  }
+  .btn-primary:hover { background: var(--accent-color); }
+
+  /* --- HERO SECTION (PORTADA) --- */
+  .hero {
+    background: linear-gradient(135deg, var(--primary-color) 0%, #2c3e50 100%);
+    color: white;
+    padding: 60px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: url('https://www.transparenttextures.com/patterns/cubes.png');
+    opacity: 0.1;
+  }
+
+  .hero-content { position: relative; z-index: 2; }
+  .hero h1 { font-size: 2.5rem; margin-bottom: 10px; }
+  .hero h3 { font-size: 1.5rem; color: var(--accent-color); margin-top: 0; font-weight: 300; }
+  .hero-info { margin-top: 20px; display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; font-size: 0.9rem; opacity: 0.9; }
+  .hero-info span i { margin-right: 5px; color: var(--accent-color); }
+
+  /* --- INTRO & CONTENT --- */
+  .content-area {
+    padding: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .intro-box {
+    background: var(--white);
+    padding: 30px;
+    border-radius: 12px;
+    border-left: 5px solid var(--accent-color);
+    margin-bottom: 40px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+  }
+  .intro-box h2 { margin-top: 0; color: var(--primary-color); }
+  .intro-box p { line-height: 1.6; color: #555; }
+
+  /* --- CARDS GRID --- */
+  .container {
+    display: grid;
+    gap: 25px;
+    margin-bottom: 40px;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  }
+
+  @media (min-width: 1024px) {
+    .container { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  .card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.3s;
+    border-top: 4px solid var(--accent-color);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+  }
+
+  .card-icon {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+  }
+
+  .card h2 { margin: 0 0 10px 0; font-size: 1.2rem; color: #333; }
+  .card p { margin: 0; color: #666; line-height: 1.5; font-size: 0.9rem; flex-grow: 1; }
+  .card-footer { margin-top: 15px; font-size: 0.8rem; color: var(--accent-color); font-weight: bold; text-transform: uppercase; }
+
+  /* --- CONCLUSION & CHART --- */
+  .full-width-section {
+    background: var(--white);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    margin-bottom: 30px;
+  }
+  .full-width-section h2 { color: var(--primary-color); margin-top: 0; }
+
+  /* --- MODAL STYLES --- */
+  .modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.6);
+    z-index: 2000;
+    justify-content: center;
+    align-items: flex-start; /* Align top for scrolling */
+    padding: 40px 20px;
+    backdrop-filter: blur(4px);
+    animation: fadeIn 0.3s;
+    overflow-y: auto; /* Enable scrolling on overlay */
+  }
+
+  .modal-content {
+    background: var(--white);
+    padding: 40px;
+    border-radius: 15px;
+    max-width: 800px;
+    width: 100%;
+    position: relative;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    margin: auto; /* Center vertically if content is short */
+  }
+
+  .close {
+    position: absolute;
+    top: 20px; right: 25px;
+    font-size: 28px;
+    cursor: pointer;
+    color: #999;
+    transition: color 0.2s;
+  }
+  .close:hover { color: var(--primary-color); }
+
+  /* Modal Typography */
+  .modal-content h2 { color: var(--accent-color); border-bottom: 2px solid #eee; padding-bottom: 10px; margin-top: 0;}
+  .modal-content h3 { color: var(--primary-color); margin-top: 25px; margin-bottom: 10px; font-size: 1.1rem; }
+  .modal-content p, .modal-content li { line-height: 1.6; color: #444; }
+  .modal-content ul { padding-left: 20px; }
+  .modal-content .highlight-box {
+    background: #f0f8ff;
+    padding: 15px;
+    border-radius: 8px;
+    border-left: 4px solid var(--accent-color);
+    margin: 15px 0;
+  }
+
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  /* --- RESPONSIVE MOBILE --- */
+  @media (max-width: 900px) {
+    #sidebar { transform: translateX(-100%); }
+    #sidebar.active { transform: translateX(0); }
+    
+    #main { margin-left: 0; width: 100%; }
+
+    #burgerBtn { display: block; }
+    
+    .content-area { padding: 20px; }
+    header { padding: 15px 20px; }
+    
+    .hero { padding: 40px 20px; }
+    .hero h1 { font-size: 1.8rem; }
+    .hero-info { flex-direction: column; gap: 10px; }
+
+    #overlay {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.5);
+      z-index: 999;
+      display: none;
+      backdrop-filter: blur(2px);
+    }
+    #overlay.active { display: block; }
+    
+    .modal { padding: 10px; align-items: flex-end;} /* Bottom sheet style on mobile */
+    .modal-content { border-radius: 15px 15px 0 0; padding: 25px; max-height: 85vh; overflow-y: auto; }
+  }
+</style>
+</head>
+<body>
+
+<div id="overlay" onclick="toggleSidebar()"></div>
+
+<nav id="sidebar">
+  <h2><i class="fa-solid fa-briefcase"></i> Portafolio GTH</h2>
+  <ul>
+    <li onclick="openModal('tema1')"><i class="fa-solid fa-chess"></i> 1. Planeación Estratégica</li>
+    <li onclick="openModal('tema2')"><i class="fa-solid fa-user-tie"></i> 2. Estilo de Liderazgo</li>
+    <li onclick="openModal('tema3')"><i class="fa-solid fa-fingerprint"></i> 3. Personalidad ENFP</li>
+    <li onclick="openModal('tema4')"><i class="fa-solid fa-rocket"></i> 4. Alto Desempeño</li>
+    <li onclick="openModal('tema5')"><i class="fa-solid fa-heart-pulse"></i> 5. Bienestar Laboral</li>
+    <li onclick="openModal('tema6')"><i class="fa-solid fa-comments"></i> 6. Feedback DESC</li>
+  </ul>
+</nav>
+
+<div id="main">
+  <header>
+    <div style="display:flex; align-items:center;">
+      <button id="burgerBtn" onclick="toggleSidebar()">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <div class="header-title">
+        <h1>Dashboard Interactivo</h1>
+      </div>
+    </div>
+    <button class="btn-primary" onclick="window.print()">
+      <i class="fa-solid fa-file-pdf"></i> Exportar PDF
+    </button>
+  </header>
+
+  <div class="hero">
+    <div class="hero-content">
+      <h1>PORTAFOLIO FINAL</h1>
+      <h3>Gestión del Talento Humano</h3>
+      <div class="hero-info">
+        <span><i class="fa-solid fa-user"></i> Edson Hernández</span>
+        <span><i class="fa-solid fa-laptop-code"></i> Ingeniería en Ciencias y Sistemas</span>
+        <span><i class="fa-solid fa-chalkboard-user"></i> Licda. Karen Briones</span>
+        <span><i class="fa-regular fa-calendar"></i> 21 Nov, 2025</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="content-area">
+    
+    <div class="intro-box">
+      <h2><i class="fa-solid fa-quote-left"></i> Introducción</h2>
+      <p>
+        La gestión del talento humano nunca ha estado desligada de la ingeniería en sistemas. Quien dirige infraestructura, soporte, desarrollo o proyectos tecnológicos sabe que la parte humana determina la estabilidad, la productividad y el clima emocional de los equipos. Este portafolio sintetiza cómo los seis temas trabajados en clase transformaron mi visión profesional del liderazgo técnico, la toma de decisiones, la planificación y el acompañamiento de equipos de TI.
+      </p>
+      <p>
+        El propósito es mostrar cómo cada tema aportó herramientas aplicables a escenarios reales donde se requiere claridad estratégica. El valor formativo fue comprender que gestionar personas es una competencia crítica para cualquier ingeniero en sistemas que ocupe roles de liderazgo.
+      </p>
+    </div>
+
+    <div class="container">
+      <div class="card" onclick="openModal('tema1')">
+        <i class="fa-solid fa-chess card-icon"></i>
+        <h2>1. Planeación Estratégica</h2>
+        <p>Objetivos estratégicos, tácticos y operacionales. Definición de prioridades y KPIs reales.</p>
+        <div class="card-footer">Ver Análisis <i class="fa-solid fa-arrow-right"></i></div>
+      </div>
+      
+      <div class="card" onclick="openModal('tema2')">
+        <i class="fa-solid fa-user-tie card-icon"></i>
+        <h2>2. Estilo de Liderazgo</h2>
+        <p>Test de Lewin y diagnóstico de competencias. Influencia democrática en equipos TI.</p>
+        <div class="card-footer">Ver Análisis <i class="fa-solid fa-arrow-right"></i></div>
+      </div>
+      
+      <div class="card" onclick="openModal('tema3')">
+        <i class="fa-solid fa-fingerprint card-icon"></i>
+        <h2>3. Personalidad ENFP</h2>
+        <p>Análisis de fortalezas: creatividad y empatía frente a la gestión de expectativas.</p>
+        <div class="card-footer">Ver Análisis <i class="fa-solid fa-arrow-right"></i></div>
+      </div>
+      
+      <div class="card" onclick="openModal('tema4')">
+        <i class="fa-solid fa-rocket card-icon"></i>
+        <h2>4. Alto Desempeño</h2>
+        <p>Facultamiento, roles y toma de decisiones autónomas en entornos críticos.</p>
+        <div class="card-footer">Ver Análisis <i class="fa-solid fa-arrow-right"></i></div>
+      </div>
+      
+      <div class="card" onclick="openModal('tema5')">
+        <i class="fa-solid fa-heart-pulse card-icon"></i>
+        <h2>5. Bienestar Laboral</h2>
+        <p>Calidad de Vida en el Trabajo (CVT) como sistema integral anti-desgaste.</p>
+        <div class="card-footer">Ver Análisis <i class="fa-solid fa-arrow-right"></i></div>
+      </div>
+      
+      <div class="card" onclick="openModal('tema6')">
+        <i class="fa-solid fa-comments card-icon"></i>
+        <h2>6. Feedback DESC</h2>
+        <p>Modelo estructurado para retroalimentación técnica sin afectar el clima laboral.</p>
+        <div class="card-footer">Ver Análisis <i class="fa-solid fa-arrow-right"></i></div>
+      </div>
+    </div>
+
+    <div class="full-width-section">
+      <h2>Conclusión General</h2>
+      <p>
+        Este proceso cambió mi visión del factor humano dentro de la ingeniería en sistemas. Comprendí que detrás de cada decisión técnica hay personas que sienten presión y motivaciones. Los seis temas trabajan como un sistema integrado: sin bienestar no hay desempeño; sin liderazgo consciente no hay cohesión; sin estrategia no hay dirección.
+      </p>
+      <p><strong>Como líder tecnológico aplicaré estos aprendizajes en escenarios reales:</strong> procesos de onboarding, retroalimentación periódica, definición de roles y programas de bienestar, permitiendo un liderazgo técnico informado, humano y estructurado.
+      </p>
+    </div>
+
+    <div class="full-width-section">
+      <h2 style="margin-top:0; color:#1e2a38;">Mapa de Integración de Talento</h2>
+      <p>Visualización del flujo de gestión aprendido:</p>
+      <div class="mermaid">
+        graph LR
+        A[Estrategia TI] --> B(Liderazgo ENFP)
+        B --> C{Gestión de Equipos}
+        C -->|Alto Rendimiento| D[Resultados Técnicos]
+        C -->|Bienestar CVT| E[Retención de Talento]
+        D --> F[Mejora Continua]
+        E --> F
+        F -->|Feedback DESC| A
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div id="tema1" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('tema1')">&times;</span>
+    <h2><i class="fa-solid fa-chess"></i> 1. Planeación Estratégica</h2>
+    
+    <h3>A. Descripción del tema</h3>
+    <p>En clase trabajamos la diferencia entre objetivos estratégicos, tácticos y operacionales; analizamos cómo se construyen, cómo se alinean y cómo se traducen en acciones medibles. La actividad consistió en elaborar una planeación estructurada de un objetivo real utilizando pasos, actores, procesos y métricas.</p>
+
+    <h3>B. Perspectiva profesional</h3>
+    <p>En ingeniería en sistemas, sin planeación estratégica los proyectos naufragan: hardware mal priorizado, automatizaciones que no responden al negocio y tiempos de soporte desbordados.</p>
+
+    <div class="highlight-box">
+      <h3>C. Aprendizaje transformado</h3>
+      <ul>
+        <li><strong>Antes:</strong> Mi estilo para planear era técnico e intuitivo. Reorganizaba tareas según urgencia sin conectar con la estrategia global.</li>
+        <li><strong>Después:</strong> Comprendí que la planeación es un proceso formal con objetivos claros e indicadores medibles.</li>
+        <li><strong>Transformación:</strong> Como IT Manager, aplicaré planeación estratégica para definir KPIs operativos (tiempos de respuesta, disponibilidad) y justificar recursos tecnológicos.</li>
+      </ul>
+    </div>
+
+    <h3>D. Aplicación práctica</h3>
+    <p>Implementaría una matriz anual de objetivos para infraestructura y soporte. Cada miembro tendría metas operativas vinculadas a objetivos estratégicos, asegurando claridad y enfoque.</p>
+  </div>
+</div>
+
+<div id="tema2" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('tema2')">&times;</span>
+    <h2><i class="fa-solid fa-user-tie"></i> 2. Estilo de Liderazgo</h2>
+    
+    <h3>A. Descripción del tema</h3>
+    <p>Aplicamos el test de Lewin para identificar el estilo personal de liderazgo y elaboramos un diagnóstico de competencias, analizando comportamientos e influencia.</p>
+
+    <h3>B. Por qué seleccioné este tema</h3>
+    <p>Dirigir personas en TI implica coordinar bajo presión y negociar intereses técnicos. Sin autoconocimiento, el liderazgo técnico se vuelve improvisado.</p>
+
+    <div class="highlight-box">
+      <h3>C. Aprendizaje transformado</h3>
+      <ul>
+        <li><strong>Antes:</strong> Creía tener un estilo equilibrado por simple experiencia intuitiva.</li>
+        <li><strong>Después:</strong> El test reveló un liderazgo democrático. Reconocerlo permite ajustar mi forma de comunicar.</li>
+        <li><strong>Transformación:</strong> Adaptaré mi liderazgo: más directivo en crisis técnicas, más participativo en innovación y formativo con personal nuevo.</li>
+      </ul>
+    </div>
+
+    <h3>D. Aplicación práctica</h3>
+    <p>Definiré reuniones breves de alineación y espacios de participación donde el equipo técnico aporte decisiones, ajustando mis intervenciones según el contexto operativo.</p>
+  </div>
+</div>
+
+<div id="tema3" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('tema3')">&times;</span>
+    <h2><i class="fa-solid fa-fingerprint"></i> 3. Personalidad ENFP</h2>
+    
+    <h3>A. Descripción del tema</h3>
+    <p>Analizamos la personalidad ENFP: fortalezas, oportunidades y manifestación en la dinámica laboral, relacionando el resultado con comportamientos reales.</p>
+
+    <h3>B. Por qué seleccioné este tema</h3>
+    <p>La ingeniería implica interacción constante. Conocer mi personalidad ayuda a gestionar expectativas con usuarios, desarrolladores y proveedores.</p>
+
+    <div class="highlight-box">
+      <h3>C. Aprendizaje transformado</h3>
+      <ul>
+        <li><strong>Antes:</strong> No tenía consciencia del impacto de mi estilo personal en la gestión.</li>
+        <li><strong>Después:</strong> Comprendí que mi perfil trae creatividad y empatía, pero también tendencia a la dispersión.</li>
+        <li><strong>Transformación:</strong> Integraré estrategias de enfoque: dividir proyectos en fases, establecer cierres operativos y reducir la multitarea.</li>
+      </ul>
+    </div>
+
+    <h3>D. Aplicación práctica</h3>
+    <p>Utilizaré herramientas de seguimiento (checklists, SCRUM boards) para asegurar cierres, aprovechando mi estilo para generar cohesión sin descuidar la ejecución.</p>
+  </div>
+</div>
+
+<div id="tema4" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('tema4')">&times;</span>
+    <h2><i class="fa-solid fa-rocket"></i> 4. Equipos de Alto Desempeño</h2>
+    
+    <h3>A. Descripción del tema</h3>
+    <p>Estudiamos la conformación de equipos de alto desempeño: facultamiento, roles, decisiones y resolución de conflictos, analizando un caso práctico.</p>
+
+    <h3>B. Por qué seleccioné este tema</h3>
+    <p>Los equipos de TI deben tomar decisiones rápidas y actuar con autonomía. Un equipo sin facultamiento depende del líder y se estanca.</p>
+
+    <div class="highlight-box">
+      <h3>C. Aprendizaje transformado</h3>
+      <ul>
+        <li><strong>Antes:</strong> La colaboración era espontánea, guiada por experiencia previa.</li>
+        <li><strong>Después:</strong> Identifiqué que se requieren reglas claras, roles definidos y empowerment.</li>
+        <li><strong>Transformación:</strong> Impulsaré la autonomía responsable: cada persona con claridad de funciones, métricas y límites.</li>
+      </ul>
+    </div>
+
+    <h3>D. Aplicación práctica</h3>
+    <p>Implementaría roles definidos dentro de soporte y proyectos. Fomentaría reuniones de decisión estructuradas y documentaría acuerdos para reducir fricción técnica.</p>
+  </div>
+</div>
+
+<div id="tema5" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('tema5')">&times;</span>
+    <h2><i class="fa-solid fa-heart-pulse"></i> 5. Bienestar Laboral (CVT)</h2>
+    
+    <h3>A. Descripción del tema</h3>
+    <p>Analizamos la Calidad de Vida en el Trabajo (CVT) como un enfoque integral, diseñando programas de bienestar aplicables a una organización.</p>
+
+    <h3>B. Por qué seleccioné este tema</h3>
+    <p>Los equipos de TI se desgastan rápidamente por guardias y presión. Sin bienestar, el rendimiento cae y la rotación aumenta.</p>
+
+    <div class="highlight-box">
+      <h3>C. Aprendizaje transformado</h3>
+      <ul>
+        <li><strong>Antes:</strong> Asociaba bienestar solo a beneficios superficiales (descansos).</li>
+        <li><strong>Después:</strong> Entendí que es un sistema completo (físico, emocional, organizacional).</li>
+        <li><strong>Transformación:</strong> Diseñaré programas específicos para TI: pausas activas, rotación de guardias, flexibilidad y acompañamiento emocional.</li>
+      </ul>
+    </div>
+
+    <h3>D. Aplicación práctica</h3>
+    <p>Aplicaría una matriz de bienestar trimestral con actividades concretas y encuestas cortas de clima emocional para proponer mejoras.</p>
+  </div>
+</div>
+
+<div id="tema6" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('tema6')">&times;</span>
+    <h2><i class="fa-solid fa-comments"></i> 6. Feedback (Modelo DESC)</h2>
+    
+    <h3>A. Descripción del tema</h3>
+    <p>Estudiamos el modelo DESC (Describir, Expresar, Sugerir, Consecuencias) para dar retroalimentación efectiva, aplicándolo a casos propios.</p>
+
+    <h3>B. Por qué seleccioné este tema</h3>
+    <p>En TI, el feedback suele ser improvisado durante incidentes críticos. Se necesita estructura para mejorar sin dañar la relación profesional.</p>
+
+    <div class="highlight-box">
+      <h3>C. Aprendizaje transformado</h3>
+      <ul>
+        <li><strong>Antes:</strong> Mi feedback era directo pero poco estructurado, a veces mezclando percepciones.</li>
+        <li><strong>Después:</strong> Comprendí que DESC permite ser claro y específico orientado a la mejora.</li>
+        <li><strong>Transformación:</strong> Implementaré retroalimentación basada en hechos, con propuestas concretas y consecuencias positivas.</li>
+      </ul>
+    </div>
+
+    <h3>D. Aplicación práctica</h3>
+    <p>Realizaría sesiones trimestrales de feedback formal usando DESC como guía, documentando acuerdos con un tono técnico y orientado a resultados.</p>
+  </div>
+</div>
+
+<script>
+  function toggleSidebar() {
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('overlay');
+    sidebar.classList.toggle('active');
+    overlay.classList.toggle('active');
+  }
+
+  function openModal(id) { 
+    document.getElementById(id).style.display = 'flex'; 
+    document.body.style.overflow = 'hidden'; // Prevent body scroll
+  }
+
+  function closeModal(id) { 
+    document.getElementById(id).style.display = 'none'; 
+    document.body.style.overflow = 'auto'; // Restore body scroll
+  }
+
+  // Close modal when clicking outside
+  window.onclick = function(event) {
+    if (event.target.classList.contains('modal')) {
+      event.target.style.display = "none";
+      document.body.style.overflow = 'auto';
+    }
+  }
+</script>
+
+</body>
+</html>
